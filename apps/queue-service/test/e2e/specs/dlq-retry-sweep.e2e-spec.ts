@@ -11,12 +11,10 @@ import { mockResourceSuccess, mockResourceFailure } from "../utils/mock-data.gov
 import { DlqRetrySweepService } from '../../../src/dlq/dlq-retry-sweep.service';
 import request from 'supertest';
 import { DatagovResourceService } from '../../../src/data-gov/datagov-resource.service';
-import { Logger } from '@nestjs/common';
 
 describe('DLQ retry sweep (e2e)', () => {
     let app: INestApplication;
     let dataSource: DataSource;
-
     beforeAll(async () => {
         app = await createQueueTestApp();
         disableCronJobs(app);
@@ -26,6 +24,7 @@ describe('DLQ retry sweep (e2e)', () => {
         jest.spyOn(console, 'error').mockImplementation(() => { });
 
     });
+
     afterEach(async () => {
         await truncateAllTables(dataSource);
         await clearDatasets(app);

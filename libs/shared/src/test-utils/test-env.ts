@@ -7,7 +7,7 @@ export function testEnv() {
         postgresUser: process.env.TEST_POSTGRES_USER ?? 'test',
         postgresPassword: process.env.TEST_POSTGRES_PASSWORD ?? 'test',
         postgresHost: process.env.TEST_POSTGRES_HOST ?? 'localhost',
-        postgresPort: Number(process.env.TEST_POSTGRES_PORT ?? 5434),
+        postgresPort: Number(process.env.TEST_POSTGRES_PORT ?? 5436),
         redisHost: process.env.TEST_REDIS_HOST ?? 'localhost',
         redisPort: Number(process.env.TEST_REDIS_PORT ?? 6380),
         mongoHost: process.env.TEST_MONGO_HOST ?? 'localhost',

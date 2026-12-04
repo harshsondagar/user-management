@@ -1,20 +1,20 @@
-import { testEnv } from "@app/shared";
 import { AppModule } from "../../../src/app.module";
 import { MailService } from "../../../src/mail/mail.service";
+import { mockImageProcessingService } from "./mock-image-processing-utils";
 import { mockMailService } from "./mock-mail-utils";
 import { Test } from '@nestjs/testing';
 import { INestApplication } from "@nestjs/common";
 import { disableCronJobs } from "./cron-utils";
 
-
 interface CreateQueueTestAppOptions {
     mockMail?: boolean;
+    mockImageProcessing?: boolean;
 }
 
 export async function createQueueTestApp(
     options: CreateQueueTestAppOptions = {},
 ): Promise<INestApplication> {
-    const { mockMail = true } = options;
+    const { mockMail = true, mockImageProcessing = true } = options;
     const workerId = process.env.JEST_WORKER_ID ?? '1';
 
     process.env.DB_NAME = `test_db_${workerId}`;
@@ -27,9 +27,14 @@ export async function createQueueTestApp(
         builder.overrideProvider(MailService).useValue(mockMailService);
     }
 
+    if (mockImageProcessing) {
+        builder
+            .overrideProvider(mockImageProcessingService)
+            .useValue(mockImageProcessingService);
+    }
+
     const moduleRef = await builder.compile();
     const app = moduleRef.createNestApplication();
-    app.useLogger(['fatal'])
     await app.init();
     disableCronJobs(app);
     return app;

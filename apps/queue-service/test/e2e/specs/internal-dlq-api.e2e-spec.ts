@@ -17,8 +17,10 @@ describe('Internal DLQ API (e2e)', () => {
         app = await createQueueTestApp();
         disableCronJobs(app);
         dataSource = app.get(DataSource);
+        console.log("------", dataSource);
+
         jest.spyOn(console, 'log').mockImplementation(() => { });
-        jest.spyOn(console, 'error').mockImplementation(() => { });
+        // jest.spyOn(console, 'error').mockImplementation(() => { });
     });
 
     afterEach(async () => {
@@ -26,9 +28,8 @@ describe('Internal DLQ API (e2e)', () => {
     });
 
     afterAll(async () => {
-        await app.close();
+        await app?.close();
         jest.clearAllMocks();
-
     });
 
     describe('auth', () => {

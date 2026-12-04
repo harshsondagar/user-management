@@ -44,17 +44,17 @@ export default async function globalSetup() {
                 username: TEST_DB_USER,
                 password: TEST_DB_PASSWORD,
                 database: dbName,
-                entities: [path.join(__dirname, '../src/**/*-entity.{ts,js}')],
-                migrations: [path.join(__dirname, '../src/migration/*.{ts,js}')],
+                entities: [path.join(__dirname, 'apps/api/src/**/*-entity.{ts,js}')],
+                migrations: [path.join(__dirname, 'apps/api/src/migration/*.{ts,js}')],
             });
             await ds.initialize();
             await ds.runMigrations();
 
-            await ds.query(`
-            INSERT INTO plans (id, code, name, amount, currency, rank, "isActive", "gracePeriodDays")
-            VALUES (gen_random_uuid(), 'free', 'Free', 0, 'inr', 0, true, 0)
-            ON CONFLICT (code) DO NOTHING
-        `);
+            //     await ds.query(`
+            //     INSERT INTO plans (id, code, name, amount, currency, rank, "isActive", "gracePeriodDays")
+            //     VALUES (gen_random_uuid(), 'free', 'Free', 0, 'inr', 0, true, 0)
+            //     ON CONFLICT (code) DO NOTHING
+            // `);
 
             await ds.destroy();
         } catch (error) {

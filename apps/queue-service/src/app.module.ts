@@ -1,3 +1,4 @@
+import * as os from 'node:os';
 import "dotenv/config"
 import { BullModule } from "@nestjs/bullmq";
 import { MiddlewareConsumer, Module, NestModule } from "@nestjs/common";
@@ -86,11 +87,13 @@ const tEnv = isTestEnv ? testEnv() : null;
         MongooseModule.forRootAsync({
             imports: [ConfigModule],
             inject: [ConfigService],
-            useFactory: () => ({
-                uri: tEnv
-                    ? tEnv.mongoUri!
-                    : process.env.MONGO_URI!,
-            }),
+            useFactory: () => {
+                const tEnv = isTestEnv ? testEnv() : null;
+                return {
+                    uri: tEnv ? tEnv.mongoUri! : process.env.MONGO_URI!,
+                    ...(isTestEnv ? { runtimeAdapters: { os } as any } : {}),
+                };
+            },
         }),
         BullModule.forRootAsync({
             inject: [ConfigService],
