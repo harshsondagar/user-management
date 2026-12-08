@@ -4,7 +4,7 @@ import { Profile } from './entity/profile-entity';
 import { ProfilesService } from './profile.service';
 import { ProfilesController } from './profile.controller';
 import { ProfileRepository } from './reposetory/profile.repo';
-import { Content } from '../content/entity/conetnt-entity';
+import { Content } from '../content/entity/content-entity';
 import { Episode } from '../content/entity/episode-entity';
 import { Season } from '../content/entity/season-entity';
 import { WatchHistory } from '../watch-history/entity/watch.history-entity';

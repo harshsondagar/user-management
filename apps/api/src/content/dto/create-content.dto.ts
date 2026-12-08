@@ -1,5 +1,5 @@
 import { IsEnum, IsInt, IsNotEmpty, IsOptional, IsString, Max, Min } from "class-validator";
-import { ContentAccessType, ContentType } from "../entity/conetnt-entity";
+import { ContentAccessType, ContentType } from "../entity/content-entity";
 import { PartialType } from "@nestjs/swagger";
 
 export class CreateContentDto {

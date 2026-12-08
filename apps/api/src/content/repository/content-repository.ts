@@ -1,7 +1,7 @@
 import { Injectable } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { LessThanOrEqual, Repository } from 'typeorm';
-import { Content, ContentStatus } from '../entity/conetnt-entity'
+import { Content, ContentStatus } from '../entity/content-entity'
 import { BaseRepository } from '../../common/repository/base.repository';
 
 @Injectable()

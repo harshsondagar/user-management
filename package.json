@@ -41,7 +41,8 @@
     "logs:watch": "logdy follow logs/api-combined-*.log logs/api-error-*.log logs/queue-service-combined-*.log logs/queue-service-error-*.log",
     "unit:test": "npx jest room-service.spec.ts",
     "seed": "ts-node -r tsconfig-paths/register apps/api/src/organization/seed/organization.seed.service.ts",
-    "seed:settlement": "ts-node --transpile-only -r tsconfig-paths/register apps/api/src/organization/seed/test.settlement.seed.ts"
+    "seed:settlement": "ts-node --transpile-only -r tsconfig-paths/register apps/api/src/organization/seed/test.settlement.seed.ts",
+    "search:reindex": "ts-node --transpile-only -r tsconfig-paths/register apps/api/src/search/reindex.ts"
   },
   "dependencies": {
     "@app/redis": "workspace:*",
@@ -49,6 +50,7 @@
     "@bull-board/api": "8.5.0",
     "@bull-board/express": "8.5.0",
     "@bull-board/nestjs": "8.5.0",
+    "@elastic/elasticsearch": "^8.19.2",
     "@keyv/redis": "^5.1.6",
     "@nest-lab/throttler-storage-redis": "^1.2.0",
     "@nestjs-modules/ioredis": "^2.2.2",
@@ -59,6 +61,7 @@
     "@nestjs/common": "^11.0.1",
     "@nestjs/config": "^4.0.4",
     "@nestjs/core": "^11.0.1",
+    "@nestjs/elasticsearch": "^12.0.1",
     "@nestjs/jwt": "^11.0.2",
     "@nestjs/mapped-types": "^12.0.0",
     "@nestjs/microservices": "^12.1.2",

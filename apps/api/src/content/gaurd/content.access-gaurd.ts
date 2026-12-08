@@ -7,7 +7,7 @@ import {
 } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
-import { Content, ContentAccessType, ContentStatus } from '../entity/conetnt-entity'
+import { Content, ContentAccessType, ContentStatus } from '../entity/content-entity'
 import { Episode } from '../entity/episode-entity'
 import { SubscriptionsService } from '../service/subsciption.service';
 

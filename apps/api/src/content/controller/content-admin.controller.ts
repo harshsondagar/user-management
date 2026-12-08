@@ -3,7 +3,7 @@ import { JwtGuard } from "../../auth/gurads/jwt.guard";
 import { PermissionGuard } from "../../organization/guard/permission.gaurd";
 import { RequirePermission } from "../../organization/guard/required.permission.decoretor";
 import { CreateContentDto, UpdateContentDto } from "../dto/create-content.dto";
-import { ContentStatus } from "../entity/conetnt-entity";
+import { ContentStatus } from "../entity/content-entity";
 import { ContentAdminService } from "../service/content-admin.service";
 import { OrgEntitlementGuard } from "../../organization/guard/org-entitlement.guard";
 import { RequireOrgMinRank } from "../../organization/decorators/require-org-plan.decorator";

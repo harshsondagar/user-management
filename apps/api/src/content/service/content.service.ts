@@ -1,7 +1,7 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
 import { ContentRepository } from '../repository/content-repository';
 import { ProfilesService } from '../../profile/profile.service';
-import { Content } from '../entity/conetnt-entity';
+import { Content } from '../entity/content-entity';
 import { EpisodeRepository } from '../repository/episode.repository';
 
 export interface PlaybackInfo {

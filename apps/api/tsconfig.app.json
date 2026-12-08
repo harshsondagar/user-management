@@ -4,6 +4,9 @@
     "declaration": false,
     "outDir": "../../dist/apps/api"
   },
+    "ts-node": {
+    "files": true
+  },
   "include": [
     "src/**/*",
   ],

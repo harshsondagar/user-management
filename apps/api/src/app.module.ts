@@ -45,6 +45,7 @@ import { ContentModule } from './content/content.module';
 import { RedisModule } from '@app/redis'
 import { OrganizationModule } from './organization/organization.module';
 import { HlsModule } from './hls/hls.module';
+import { SearchModule } from './search/search.module';
 
 
 const isTestEnv =
@@ -122,7 +123,8 @@ const tEnv = isTestEnv ? testEnv() : null;
     DlqModule,
     RoomModule,
     OrganizationModule,
-    HlsModule
+    HlsModule,
+    SearchModule
   ],
   controllers: [],
   providers: [

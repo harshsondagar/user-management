@@ -1,6 +1,6 @@
 import { Module } from '@nestjs/common';
 import { TypeOrmModule } from '@nestjs/typeorm';
-import { Content } from './entity/conetnt-entity';
+import { Content } from './entity/content-entity';
 import { Season } from './entity/season-entity';
 import { Episode } from './entity/episode-entity';
 import { ContentRepository } from './repository/content-repository';

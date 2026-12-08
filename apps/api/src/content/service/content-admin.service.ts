@@ -1,5 +1,5 @@
 import { Injectable, NotFoundException } from "@nestjs/common";
-import { Content, ContentStatus } from "../entity/conetnt-entity";
+import { Content, ContentStatus } from "../entity/content-entity";
 import { InjectRepository } from "@nestjs/typeorm";
 import { BaseRepository } from "../../common/repository/base.repository";
 import { CreateContentDto, UpdateContentDto } from "../dto/create-content.dto";

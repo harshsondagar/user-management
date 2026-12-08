@@ -1,6 +1,6 @@
 import { Injectable, Logger } from '@nestjs/common';
 import { DataSource } from 'typeorm';
-import { Content, ContentAccessType, ContentType } from '../../content/entity/conetnt-entity';  // adjust path
+import { Content, ContentAccessType, ContentType } from '../../content/entity/content-entity';  // adjust path
 import { UserSubscription, SubscriptionStatus } from '../../billing/entities/user-subscription-entity';
 import { Episode } from '../../content/entity/episode-entity';
 @Injectable()

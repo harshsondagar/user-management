@@ -11,7 +11,7 @@ import {
     Unique,
 } from 'typeorm';
 import { Profile } from '../../profile/entity/profile-entity';
-import { Content } from '../../content/entity/conetnt-entity';
+import { Content } from '../../content/entity/content-entity';
 import { Episode } from '../../content/entity/episode-entity';
 /**
  * Exactly one of (content_id, episode_id) is set per row:

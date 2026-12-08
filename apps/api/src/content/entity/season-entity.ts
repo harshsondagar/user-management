@@ -9,7 +9,7 @@ import {
     Index,
     Unique,
 } from 'typeorm';
-import { Content } from './conetnt-entity';
+import { Content } from './content-entity';
 import { Episode } from './episode-entity';
 
 @Entity('seasons')

@@ -23,7 +23,7 @@ import {
     ContentType,
     ContentAccessType,
     ContentStatus,
-} from "../../content/entity/conetnt-entity"
+} from "../../content/entity/content-entity"
 import { Season } from '../../content/entity/season-entity'; // adjust path
 import { Episode } from '../../content/entity/episode-entity'; // adjust path
 import { MaturityLevel } from '../../profile/entity/profile-entity'; // adjust path - shared 1-5 scale lives here, not on content-entity
